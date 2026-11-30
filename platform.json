@@ -18,7 +18,7 @@
     "type": "git",
     "url": "https://github.com/platformio/platform-ststm32.git"
   },
-  "version": "20.0.0",
+  "version": "20.1.0",
   "frameworks": {
     "mbed": {
       "package": "framework-mbed",
@@ -78,7 +78,7 @@
         "~1.60301.0",
         "~1.80201.0",
         "~1.90201.0",
-        "~1.120301.0"
+        "~1.140201.0"
       ]
     },
     "framework-mbed": {
@@ -196,7 +196,7 @@
       "type": "framework",
       "optional": true,
       "owner": "platformio",
-      "version": "~4.30000.0"
+      "version": "~4.30100.0"
     },
     "framework-arduinoststm32-maple": {
       "type": "framework",
@@ -310,7 +310,7 @@
       "type": "framework",
       "optional": true,
       "owner": "platformio",
-      "version": "~3.40402.0"
+      "version": "~3.40500.0"
     },
     "tool-stm32flash": {
       "type": "uploader",
@@ -351,7 +351,7 @@
     "tool-cmake": {
       "optional": true,
       "owner": "platformio",
-      "version": "~3.21.0"
+      "version": "~3.30.0"
     },
     "tool-dtc": {
       "optional": true,
