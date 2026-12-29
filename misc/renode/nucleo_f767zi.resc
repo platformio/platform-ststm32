@@ -3,12 +3,19 @@
 
 $name?="nucleo_f767zi"
 
-# Show warnings and errors of the simulator, but not its start messages
-logLevel 2
-
 using sysbus
 mach create $name
 machine LoadPlatformDescription @platforms/boards/nucleo_f767zi.repl
+
+# Fewer start messages. Do not set the level for everything: PlatformIO waits for the
+# message "GDB server with all CPUs started" before it starts to debug
+logLevel 2 sysbus
+logLevel 2 sysbus.cpu
+
+# Simulate 20 million instructions a second. The default of 100 is too much for many computers
+# when the firmware never sleeps, and the simulator then runs slower than real time. The real
+# chip is much faster: do not measure the speed of code in the simulator
+cpu PerformanceInMips 20
 
 # The model has no caches, no flash wait states and no clock bypass. Firmware sets them at
 # start, and the model reports each one
