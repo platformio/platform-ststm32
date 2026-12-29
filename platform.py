@@ -102,6 +102,8 @@ class Ststm32Platform(PlatformBase):
 
         if variables.get("upload_protocol", default_protocol) == "renode":
             self.packages["tool-renode"]["type"] = "uploader"
+            # "pio test" runs Renode without the "upload" target
+            self.packages["tool-renode"]["optional"] = False
 
         # configure J-LINK tool
         jlink_conds = [
@@ -253,3 +255,26 @@ class Ststm32Platform(PlatformBase):
                 debug_config.server["arguments"].extend(
                     ["-speed", debug_config.speed]
                 )
+
+    def get_test_command(self, project_config, env_name, program_path):
+        section = "env:%s" % env_name
+        board = self.board_config(project_config.get(section, "board"))
+        if project_config.get(
+            section, "upload_protocol", board.get("upload.protocol", "")
+        ) != "renode":
+            return None
+        renode_tool = board.get("debug.tools", {}).get("renode")
+        if not renode_tool:
+            # the upload reports that Renode is not configured for the board
+            return None
+        server = renode_tool["server"]
+        return [
+            # the package is not installed yet when this is called before the build
+            os.path.join(
+                self.get_package_dir(server["package"]) or "", server["executable"]),
+            # the same arguments as for debugging, without the GDB server at the end
+            *server["arguments"][:-2],
+            # Renode needs a backslash before a space in a path
+            "-e", "sysbus LoadELF @%s" % program_path.replace(" ", "\\ "),
+            "-e", "start"
+        ]
