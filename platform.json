@@ -348,6 +348,12 @@
       "owner": "platformio",
       "version": "~1.11.0"
     },
+    "tool-renode": {
+      "type": "debugger",
+      "optional": true,
+      "owner": "platformio",
+      "version": "~1.11701.2"
+    },
     "tool-cmake": {
       "optional": true,
       "owner": "platformio",

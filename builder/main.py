@@ -309,6 +309,31 @@ elif upload_protocol == "hid":
         env.VerboseAction("$UPLOADCMD", "Uploading $SOURCE")
     ]
 
+elif upload_protocol == "renode":
+    if upload_protocol not in debug_tools:
+        sys.stderr.write(
+            "Error: Renode is not configured for the board `%s`\n" % env.subst("$BOARD"))
+        env.Exit(1)
+
+    def _renode_elf_path(env, source):
+        # Renode needs a backslash before a space in a path
+        return source[0].get_abspath().replace(" ", "\\ ")
+
+    env.Replace(
+        __renode_elf_path=_renode_elf_path,
+        UPLOADER="renode",
+        # the same arguments as for debugging, without the GDB server at the end
+        UPLOADERFLAGS=debug_tools.get(upload_protocol).get(
+            "server").get("arguments", [])[:-2],
+        UPLOADCMD='$UPLOADER $UPLOADERFLAGS '
+        '-e "sysbus LoadELF @${__renode_elf_path(__env__, SOURCES)}" -e start'
+    )
+    upload_source = target_elf
+    upload_actions = [
+        env.VerboseAction(
+            "$UPLOADCMD", "Running $SOURCE in Renode (press Ctrl+C to stop)")
+    ]
+
 elif upload_protocol in debug_tools:
     openocd_args = [
         "-d%d" % (2 if int(ARGUMENTS.get("PIOVERBOSE", 0)) else 1)

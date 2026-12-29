@@ -1,0 +1,21 @@
+:name: ST Nucleo F767ZI
+:description: Prints the serial port of the USB cable (USART3) in the terminal.
+
+$name?="nucleo_f767zi"
+
+# Show warnings and errors of the simulator, but not its start messages
+logLevel 2
+
+using sysbus
+mach create $name
+machine LoadPlatformDescription @platforms/boards/nucleo_f767zi.repl
+
+# The model has no caches, no flash wait states and no clock bypass. Firmware sets them at
+# start, and the model reports each one
+logLevel 3 sysbus.nvic
+logLevel 3 sysbus.flash_controller
+logLevel 3 sysbus.rcc
+
+logLevel 1 sysbus.usart3
+showAnalyzer "serial" sysbus.usart3 Antmicro.Renode.Analyzers.LoggingUartAnalyzer
+serial TimestampFormat Virtual

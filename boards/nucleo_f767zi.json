@@ -22,6 +22,7 @@
     ],
     "openocd_board": "st_nucleo_f7",
     "openocd_target": "stm32f7x",
+    "renode_machine": "nucleo_f767zi.resc",
     "svd_path": "STM32F767.svd"
   },
   "frameworks": [
