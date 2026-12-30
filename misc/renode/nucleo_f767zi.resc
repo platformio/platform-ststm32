@@ -17,6 +17,21 @@ logLevel 2 sysbus.cpu
 # chip is much faster: do not measure the speed of code in the simulator
 cpu PerformanceInMips 20
 
+# The interrupt table at the start of the flash memory. "pio run" loads the file and sets this
+# by itself; the debugger writes the firmware to the memory, and then interrupts do not work
+cpu VectorTableOffset 0x08000000
+
+# The watchdog is missing in the model of this chip
+machine LoadPlatformDescriptionFromString "iwdg: Timers.STM32_IndependentWatchdog @ sysbus 0x40003000 { frequency: 32000; windowOption: true; defaultPrescaler: 0x4 }"
+
+# Start again after a reset by the firmware or by the watchdog
+macro reset
+"""
+    cpu VectorTableOffset 0x08000000
+    cpu SP `sysbus ReadDoubleWord 0x08000000`
+    cpu PC `sysbus ReadDoubleWord 0x08000004`
+"""
+
 # The model has no caches, no flash wait states and no clock bypass. Firmware sets them at
 # start, and the model reports each one
 logLevel 3 sysbus.nvic
