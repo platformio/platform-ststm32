@@ -23,6 +23,7 @@
   },
   "frameworks": [
     "arduino",
+    "cmsis",
     "stm32cube",
     "libopencm3"
   ],
